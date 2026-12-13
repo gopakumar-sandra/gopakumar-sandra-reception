@@ -156,7 +156,7 @@ h2{font-weight:500;font-size:clamp(30px,6vw,48px);line-height:1.25;color:var(--c
 .banner img{width:100%;height:auto;aspect-ratio:1086/528;object-fit:cover;transform:scale(1.04)}
 .hosts{margin-top:8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(27px,7vw,40px);line-height:1.3}
 :lang(ta) .hosts,:lang(ml) .hosts{font-style:normal;font-weight:500;font-size:clamp(26px,6.4vw,38px);line-height:1.45}
-.couple-names{margin:34px auto 0;padding:34px 18px 28px;max-width:470px;border:1px solid #e3c07d66;border-radius:200px 200px 26px 26px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);position:relative}
+.couple-names{margin:34px auto 0;padding:34px 18px 36px;max-width:470px;border:1px solid #e3c07d66;border-radius:200px 200px 26px 26px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);position:relative}
 .mono-ring{width:96px;height:96px;margin:0 auto 8px;border:1px solid var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:34px;line-height:1;color:var(--pink);box-shadow:0 0 28px #f5a3bf22,inset 0 0 18px #f5a3bf14}
 .mono-ring i{font-style:normal;color:var(--gold);margin:0 3px;font-size:.77em}
 .couple-names h3{font-weight:600;font-size:clamp(30px,7vw,42px);color:var(--pink);line-height:1.25}
@@ -378,3 +378,5 @@ footer .divider{margin:18px auto}
 .music:not(.paused) .note{transform-origin:50% 100%;animation:notebob 1.4s ease-in-out infinite}
 @keyframes notebob{50%{transform:translateY(-2px) rotate(-6deg)}}
 .music.paused .mx{display:block}
+
+.couple-names .small+.small{margin-top:4px}
