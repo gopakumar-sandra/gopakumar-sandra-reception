@@ -226,7 +226,22 @@ function setLang(l, persist = true) {
     try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
   }
   if (!$('status').dataset.state) $('status').textContent = '';
+  fitHosts();
 }
+/* hosts' names stay on ONE line: start at the normal size, shrink only if the line is wider than the screen.
+   Tamil/Malayalam names are much longer: they go on one line only if that stays readable (18px+), else they wrap as usual. */
+function fitHosts() {
+  const el = document.querySelector('.hosts'); if (!el) return;
+  el.style.whiteSpace = 'nowrap'; el.style.fontSize = '';
+  const avail = el.clientWidth, need = el.scrollWidth;
+  if (!avail || need <= avail) return;
+  const size = parseFloat(getComputedStyle(el).fontSize) * (avail / need) * 0.97;
+  if (size >= (lang === 'en' ? 13 : 18)) el.style.fontSize = size + 'px';
+  else el.style.whiteSpace = '';   // too long for one readable line: normal wrapping
+}
+addEventListener('resize', fitHosts);
+addEventListener('load', fitHosts);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHosts);
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 (function initLang() {
   let l = new URLSearchParams(location.search).get('lang');
