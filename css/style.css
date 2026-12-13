@@ -207,8 +207,9 @@ h2{font-weight:500;font-size:clamp(30px,6vw,48px);line-height:1.25;color:var(--c
 .wrap.venue{align-items:stretch}
 .arch-card{border:1px solid #e3c07d88;border-radius:220px 220px 26px 26px;padding:clamp(40px,6vw,58px) clamp(20px,4vw,40px) 34px;background:linear-gradient(180deg,#ffffff0d,#ffffff04);text-align:center;position:relative}
 .lotus-top{width:78px;height:auto;aspect-ratio:200/140;margin:0 auto 6px;filter:drop-shadow(0 0 16px #f5a3bf55)}
-.info{list-style:none;margin:26px auto 0;padding:0;display:grid;gap:22px;text-align:center;max-width:380px}
-.info li{display:flex;flex-direction:column;gap:8px;align-items:center}
+.info{list-style:none;margin:26px auto 0;padding:0;display:grid;gap:22px;text-align:left;max-width:420px}
+.info li{display:flex;flex-direction:row;gap:16px;align-items:center;justify-content:flex-start}
+.info li>div{min-width:0}
 .info b,.cd b,.drow .day{font-family:var(--display)}
 .info svg{flex:0 0 46px;width:46px;height:46px;padding:11px;border:1px solid var(--gold);border-radius:50%;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;background:#e3c07d14}
 .info small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
