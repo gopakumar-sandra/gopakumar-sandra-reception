@@ -84,7 +84,7 @@ en: {
   thanks: "We can't wait to celebrate with you.",
   families: "The families of Gopa kumar & Sandra",
   share: "Share this invitation",
-  copied: "Invitation link copied.",
+  copied: "Invitation message copied. Paste it into WhatsApp.",
   m: ["Sending…", "Thank you! We got your reply.", "Something went wrong. Please check your internet and try again.", "RSVP is not connected yet. The hosts need to add their email in js/app.js.", "Please enter your name.", "Thank you for letting us know."]
 },
 ta: {
@@ -142,7 +142,7 @@ ta: {
   thanks: "உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.",
   families: "கோப குமார் & சாண்ட்ரா குடும்பத்தினர்",
   share: "அழைப்பிதழைப் பகிரவும்",
-  copied: "இணைப்பு நகலெடுக்கப்பட்டது.",
+  copied: "அழைப்புச் செய்தி நகலெடுக்கப்பட்டது. WhatsApp-ல் ஒட்டவும்.",
   m: ["அனுப்பப்படுகிறது…", "நன்றி! உங்கள் பதில் கிடைத்தது.", "ஏதோ தவறு நடந்தது. இணைய இணைப்பைப் பார்த்து மீண்டும் முயற்சிக்கவும்.", "RSVP இன்னும் இணைக்கப்படவில்லை. js/app.js-ல் மின்னஞ்சலைச் சேர்க்க வேண்டும்.", "உங்கள் பெயரை உள்ளிடவும்.", "தெரிவித்ததற்கு நன்றி."]
 },
 ml: {
@@ -200,7 +200,7 @@ ml: {
   thanks: "നിങ്ങളോടൊപ്പം ആഘോഷിക്കാൻ കാത്തിരിക്കുന്നു.",
   families: "ഗോപ കുമാർ & സാന്ദ്ര കുടുംബാംഗങ്ങൾ",
   share: "ക്ഷണക്കത്ത് പങ്കിടുക",
-  copied: "ലിങ്ക് പകർത്തി.",
+  copied: "ക്ഷണ സന്ദേശം പകർത്തി. WhatsApp-ൽ പതിപ്പിക്കുക.",
   m: ["അയയ്ക്കുന്നു…", "നന്ദി! നിങ്ങളുടെ മറുപടി ലഭിച്ചു.", "എന്തോ പിശക് സംഭവിച്ചു. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.", "RSVP ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ല. js/app.js-ൽ ഇമെയിൽ ചേർക്കണം.", "നിങ്ങളുടെ പേര് നൽകുക.", "അറിയിച്ചതിന് നന്ദി."]
 }
 };
@@ -453,11 +453,23 @@ document.querySelector('.hero-inner').style.transform = 'translateY(calc(var(--s
 })();
 
 /* ---------- 15. share ---------- */
+function inviteMessage() {   // the message guests forward; the link sits inside it so WhatsApp shows the card preview
+  const link = location.origin + location.pathname;   // no ?lang= or #section tails
+  return [
+    'With the divine blessings of Lord Krishna, we warmly invite you and your family to celebrate the wedding reception of *Gopa Kumar G & Sandra S* 🦚💙',
+    '🗓️ Sunday, 31st January 2027\n🕡 6:30 PM – 9:00 PM\n📍 Sengappakonar Kalyana Mandapam, Madukkarai Main Road, Sundarapuram, Coimbatore',
+    'Your presence and blessings will make our special day even more memorable.',
+    `💌 Open our reception invitation:\n${link}`,
+    'With love,\nMr. K. Gopal & Mrs. Panjali G\nGopa Kumar & Sandra 🪷'
+  ].join('\n\n');
+}
 $('share').addEventListener('click', async () => {
-  const s = $('shareStatus');
+  const s = $('shareStatus'), text = inviteMessage();
+  s.textContent = '';
   try {
-    if (navigator.share) await navigator.share({ title: document.title, text: `${T[lang].groom} & ${T[lang].bride} — ${T[lang].reception}`, url: location.href });
-    else { await navigator.clipboard.writeText(location.href); s.textContent = T[lang].copied; }
-  } catch (e) {}
+    if (navigator.share) { await navigator.share({ text }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }   // closed the share sheet: do nothing
+  try { await navigator.clipboard.writeText(text); s.textContent = T[lang].copied; }
+  catch (e) { s.textContent = text; }   // clipboard blocked: show the message so it can be copied by hand
 });
 
