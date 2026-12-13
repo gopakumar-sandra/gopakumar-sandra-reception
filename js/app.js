@@ -411,9 +411,10 @@ document.querySelector('.hero-inner').style.transform = 'translateY(calc(var(--s
     wa.addEventListener('click', ev => {   // works on its own: nothing in the form is required
       ev.preventDefault();
       const who = $('f-name').value.trim(), n = +$('f-guests').value;
-      const wish = $('f-wish').value.trim() || 'Wishing you and Sandra a lifetime of love and happiness!';
-      let msg = (who ? `Hi Gopa kumar, this is ${who}.` : 'Hi Gopa kumar,') + `\n\n${wish}`;
-      if (answered) msg += '\n\n' + (reply === 'No' ? "Sorry, I can't make it to the reception on 31 Jan 2027." : `I will be at the reception on 31 Jan 2027 (${n} ${n === 1 ? 'guest' : 'guests'}).`);
+      const typed = $('f-wish').value.trim();
+      let msg = (who ? `Hi Gopa kumar \u{1F44B}, this is ${who}.` : 'Hi Gopa kumar \u{1F44B}') + `\n\n${typed || 'Congratulations to you and Sandra! \u{1F490}\u{1F389}'}`;
+      if (answered && reply === 'No') msg += "\n\nSorry, we can't make it on 31 Jan 2027 \u{1F614} but we are sending you lots of love ❤️";
+      else if (answered || !typed) msg += `\n\nWe will be there on 31 Jan 2027${answered ? ` (${n} ${n === 1 ? 'guest' : 'guests'})` : ''} \u{1F973}✨`;
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
   }
