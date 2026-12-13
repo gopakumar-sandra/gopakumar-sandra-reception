@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gopakumar and Sandra//Reception//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:reception-20270131@gopakumar-sandra
+DTSTAMP:20261213T000000Z
+DTSTART:20270131T130000Z
+DTEND:20270131T153000Z
+SUMMARY:Wedding Reception - Gopa kumar G & Sandra S
+DESCRIPTION:Reception of Gopa kumar G & Sandra S\, hosted by Mr. K. Gopal & Mrs. Panjali G.
+LOCATION:Sengappakonar Kalyana Mandapam\, Madukkarai Main Road\, Sundarapuram\, Coimbatore
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Reception tonight at 6:30 PM
+END:VALARM
+END:VEVENT
+END:VCALENDAR

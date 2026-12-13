@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1a36">
+<title>Gopa kumar &amp; Sandra | Wedding Reception</title>
+<meta name="description" content="You are cordially invited to the wedding reception of Gopa kumar G &amp; Sandra S — Sunday, 31 January 2027, Coimbatore.">
+<!-- Link previews (WhatsApp etc.): the invitation card is the preview picture. Needs full https:// addresses. -->
+<meta property="og:title" content="Gopa kumar &amp; Sandra | Wedding Reception">
+<meta property="og:description" content="Sunday, 31 January 2027 · 6:30 PM · Sengappakonar Kalyana Mandapam, Coimbatore">
+<meta property="og:image" content="https://binavb.github.io/gopakumar-sandra-reception/assets/card.jpg">
+<meta property="og:url" content="https://binavb.github.io/gopakumar-sandra-reception/">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="Wedding reception invitation of Gopakumar G and Sandra S, 31 January 2027">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://binavb.github.io/gopakumar-sandra-reception/assets/card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a36'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23f5a3bf' font-family='Georgia,serif' font-style='italic'%3EG%26S%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Serif+Malayalam:wght@400;500;600&family=Kavivanar&family=Chilanka&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.gate{display:none!important}body.locked{overflow:auto!important}.rise,[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body class="locked">
+
+<!-- Shared SVG art: a layered lotus -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pgA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ef86ab"/><stop offset="1" stop-color="#fde2ec"/></linearGradient>
+    <linearGradient id="pgB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9709a"/><stop offset="1" stop-color="#f7bcd0"/></linearGradient>
+    <path id="petal" d="M0 0C-25 -24 -29 -66 0 -106C29 -66 25 -24 0 0Z"/>
+    <symbol id="lotus" viewBox="0 0 200 140">
+      <g transform="translate(100 132)" stroke="#e3c07d" stroke-width="1.1" stroke-opacity=".6">
+        <g fill="url(#pgB)">
+          <use href="#petal" transform="rotate(-74) scale(.8)"/><use href="#petal" transform="rotate(74) scale(.8)"/>
+          <use href="#petal" transform="rotate(-50) scale(.92)"/><use href="#petal" transform="rotate(50) scale(.92)"/>
+        </g>
+        <g fill="url(#pgA)">
+          <use href="#petal" transform="rotate(-25)"/><use href="#petal" transform="rotate(25)"/>
+          <use href="#petal" transform="scale(1.04)"/>
+        </g>
+        <path d="M0 -4C-4 -30 -3 -58 0 -80" fill="none" stroke="#fff" stroke-opacity=".35"/>
+      </g>
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ============ GATE (opening screen) ============ -->
+<div class="gate" id="gate" role="dialog" aria-label="Wedding reception invitation">
+  <div class="half l"></div><div class="half r"></div>
+  <div class="gate-glow"></div>
+  <div class="gate-content" id="gateContent">
+    <svg class="gate-lotus" aria-hidden="true"><use href="#lotus"/></svg>
+    <p class="gate-hello" data-t="gateHello"></p>
+    <div class="gate-mono" aria-hidden="true"><span>G</span><i>&amp;</i><span>S</span></div>
+    <p class="gate-names"><span data-t="groom"></span> <em>&amp;</em> <span data-t="bride"></span></p>
+    <p class="gate-tag" data-t="reception"></p>
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="ta" aria-pressed="false">தமிழ்</button>
+      <button data-lang="ml" aria-pressed="false">മലയാളം</button>
+    </nav>
+    <button class="btn primary shine" id="open" data-t="open"></button>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Back to top"><span>G</span><i>&amp;</i><span>S</span></a>
+  <nav class="langs" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">English</button>
+    <button data-lang="ta" aria-pressed="false">தமிழ்</button>
+    <button data-lang="ml" aria-pressed="false">മലയാളം</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="lotus l1" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="lotus l2" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="lotus l3" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="lotus r1" aria-hidden="true"><use href="#lotus"/></svg>
+  <div class="hero-inner">
+    <div class="om rise" style="--d:.1s">ॐ</div>
+    <p class="eyebrow rise" style="--d:.25s" data-t="blessing"></p>
+    <p class="tag rise" style="--d:.4s" data-t="reception"></p>
+    <h1 class="names rise" style="--d:.55s">
+      <span class="script" data-t="groom"></span>
+      <span class="amp">&amp;</span>
+      <span class="script" data-t="bride"></span>
+    </h1>
+    <p class="hero-line rise" style="--d:.8s" data-t="heroLine"></p>
+    <div class="datebadge rise" style="--d:1s">
+      <div class="month" data-t="month"></div>
+      <div class="drow">
+        <span class="wd" data-t="weekday"></span>
+        <span class="day">31</span>
+        <span class="yr">2027</span>
+      </div>
+      <div class="time" data-t="time"></div>
+    </div>
+    <a class="scroll rise" style="--d:1.3s" href="#invite" aria-label="Scroll to the invitation"><span data-t="scroll"></span><i></i></a>
+  </div>
+</section>
+
+<!-- ============ INVITATION ============ -->
+<section id="invite">
+  <div class="wrap narrow center">
+    <figure class="banner themed" data-reveal>
+      <img src="assets/rings.webp" alt="Watercolour illustration of Krishna blessing the exchange of rings, surrounded by flowers" loading="lazy" width="1086" height="528">
+    </figure>
+    <div class="divider" data-reveal><i></i><svg aria-hidden="true"><use href="#lotus"/></svg><i></i></div>
+    <p class="eyebrow" data-reveal data-t="inviteEyebrow"></p>
+    <h2 class="script-h hosts" data-reveal data-t="hosts"></h2>
+    <p class="small" data-reveal data-t="hostAddr"></p>
+    <p class="lead" data-reveal data-t="inviteText"></p>
+
+    <div class="couple-names" data-reveal>
+      <div class="mono-ring" aria-hidden="true"><span>G</span><i>&amp;</i><span>S</span></div>
+      <h3 data-t="groom"></h3>
+      <div class="amp-line"><i></i><b>&amp;</b><i></i></div>
+      <h3 data-t="bride"></h3>
+      <p class="small" data-t="brideParents"></p>
+    </div>
+    <p class="note" data-reveal data-t="inviteNote"></p>
+  </div>
+</section>
+
+<!-- ============ THE CARD ============ -->
+<section id="card" class="alt">
+  <div class="wrap narrow center">
+    <p class="eyebrow" data-reveal data-t="cardTitle"></p>
+    <div class="card3d" id="card3d" data-reveal>
+      <button class="card-btn" data-lightbox data-src="assets/card.jpg" data-alt="Digital invitation card for the reception of Gopa kumar and Sandra" aria-label="Open the invitation card full size">
+        <img src="assets/card.jpg" alt="Digital invitation card for the reception of Gopa kumar and Sandra" loading="lazy" width="1024" height="1536">
+        <span class="glare"></span>
+      </button>
+    </div>
+    <div class="actions" data-reveal>
+      <button class="btn ghost" id="viewCard" data-t="cardView"></button>
+      <a class="btn ghost" href="assets/card.jpg" download="Gopakumar-Sandra-Reception-Invitation.jpg" data-t="cardSave"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE COUPLE ============ -->
+<section id="couple">
+  <div class="wrap two">
+    <div class="collage" data-reveal>
+      <svg class="arch-finial" aria-hidden="true"><use href="#lotus"/></svg>
+      <div class="arch themed"><div class="arch-in"><img src="assets/couple.webp" alt="Watercolour portrait of Gopa kumar and Sandra" loading="lazy" width="1086" height="1448"></div></div>
+      <svg class="lotus-deco" aria-hidden="true"><use href="#lotus"/></svg>
+      <svg class="lotus-deco r" aria-hidden="true"><use href="#lotus"/></svg>
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span><span class="spark s4" aria-hidden="true">✦</span><span class="spark s5" aria-hidden="true">✦</span>
+    </div>
+    <div class="copy">
+      <p class="eyebrow" data-reveal data-t="coupleEyebrow"></p>
+      <h2 data-reveal data-t="coupleTitle"></h2>
+      <p class="lead" data-reveal data-t="coupleText"></p>
+      <div class="divider" data-reveal><i></i><svg aria-hidden="true"><use href="#lotus"/></svg><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown" class="alt">
+  <div class="wrap narrow center">
+    <p class="eyebrow" data-reveal data-t="countEyebrow"></p>
+    <h2 data-reveal data-t="countTitle"></h2>
+    <div class="count" id="count" data-reveal role="timer" aria-live="off"></div>
+    <p class="small" data-reveal data-t="date"></p>
+  </div>
+</section>
+
+<!-- ============ VENUE ============ -->
+<section id="venue">
+  <div class="wrap two venue">
+    <div class="arch-card" data-reveal>
+      <svg class="lotus-top" aria-hidden="true"><use href="#lotus"/></svg>
+      <p class="eyebrow" data-t="venueEyebrow"></p>
+      <h2 data-t="eventTitle"></h2>
+      <ul class="info">
+        <li><svg aria-hidden="true"><use href="#i-cal"/></svg><div><small data-t="whenLabel"></small><b data-t="date"></b></div></li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small data-t="timeLabel"></small><b data-t="time"></b><em data-t="ist"></em></div></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><small data-t="whereLabel"></small><b data-t="venue"></b><em data-t="address"></em></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" id="dirBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sengappakonar+Kalyana+Mandapam+Madukkarai+Main+Road+Sundarapuram+Coimbatore" data-t="directions"></a>
+        <a class="btn ghost" id="gcalBtn" target="_blank" rel="noopener" href="#" data-t="gcal"></a>
+        <a class="btn ghost" href="reception.ics" download="Gopakumar-Sandra-Reception.ics" data-t="ics"></a>
+      </div>
+    </div>
+    <div class="mapbox" data-reveal>
+      <iframe title="Map of Sengappakonar Kalyana Mandapam, Sundarapuram, Coimbatore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Sengappakonar%20Kalyana%20Mandapam%2C%20Madukkarai%20Main%20Road%2C%20Sundarapuram%2C%20Coimbatore&amp;z=15&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section id="rsvp">
+  <div class="wrap narrow center">
+    <div class="divider" data-reveal><i></i><svg aria-hidden="true"><use href="#lotus"/></svg><i></i></div>
+    <p class="lead" data-reveal data-t="rsvpIntro"></p>
+    <form id="form" class="glass" data-reveal novalidate>
+      <input type="hidden" name="_subject" value="Reception RSVP – Gopa kumar &amp; Sandra">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name" data-t="name"></label>
+      <input id="f-name" name="Guest name" required maxlength="120" autocomplete="name">
+      <input type="hidden" name="Attendance" id="f-att" value="Yes">
+      <div id="guestfield">
+        <label for="f-guests" data-t="guests"></label>
+        <div class="stepper">
+          <button type="button" class="step" id="gMinus" aria-label="Fewer guests">&minus;</button>
+          <input id="f-guests" name="Number of guests" type="text" inputmode="none" value="1" readonly aria-live="polite">
+          <button type="button" class="step" id="gPlus" aria-label="More guests">+</button>
+        </div>
+      </div>
+      <label for="f-wish" data-t="wish"></label>
+      <textarea id="f-wish" name="Message for the couple" maxlength="2000"></textarea>
+      <div class="choice">
+        <button type="submit" class="btn primary wide" id="btnYes" data-reply="Yes" data-t="yes"></button>
+        <button type="submit" class="btn ghost wide" id="btnNo" data-reply="No" data-t="no"></button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <a class="btn ghost wide" id="waBtn" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="whatsapp"></span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <figure class="thanks-photo themed" data-reveal>
+    <img src="assets/photo-namaste.jpg" alt="Gopa kumar and Sandra greeting you with folded hands" loading="lazy">
+  </figure>
+  <h2 class="script-h thank" data-reveal data-t="thankTitle"></h2>
+  <p data-reveal data-t="thanks"></p>
+  <p class="closing" data-reveal data-t="closing"></p>
+  <div class="divider" data-reveal><i></i><svg aria-hidden="true"><use href="#lotus"/></svg><i></i></div>
+  <p class="families" data-reveal data-t="families"></p>
+  <button class="btn ghost" id="share" data-t="share"></button>
+  <p id="shareStatus" class="small" role="status"></p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-x" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-n prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-n next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
+<button class="music" id="music" hidden aria-label="Pause music"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="note"><path d="M9 18V5.500l11-2.200V16"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="16" r="2.500" fill="currentColor"/></g><path class="mx" d="M3.500 3.500l17 17"/></svg><span class="mt"><span class="on" data-t="musicOn"></span><span class="off" data-t="musicOff"></span></span></button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
